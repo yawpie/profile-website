@@ -1,41 +1,40 @@
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "./Icons";
 
 export default function Footer() {
   return (
-    <footer className="py-6 bg-[var(--secondary)] text-[var(--secondary-foreground)] mt-12">
-      <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-        {/* Left text */}
-        <p className="text-center md:text-left">
-          © {new Date().getFullYear()} Rafi. Built with{" "}
-          <span className="text-[var(--accent)]">❤️</span> using{" "}
-          <span className="text-[var(--primary)] font-semibold">Next.js</span>
+    <footer className="border-t border-[var(--border)] py-8">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--muted)]">
+        <p className="text-center sm:text-left">
+          © {new Date().getFullYear()} Muhammad Rafi — Built with Next.js
         </p>
 
-        {/* Right social links */}
-        <div className="flex justify-center md:justify-end gap-5 text-lg">
+        <div className="flex items-center gap-5">
           <a
             href="https://github.com/yawpie"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[var(--primary)] transition-colors"
+            aria-label="GitHub"
+            className="hover:text-[var(--foreground)] transition-colors"
           >
-            <FaGithub />
+            <GithubIcon className="w-4 h-4" />
           </a>
           <a
             href="https://www.linkedin.com/in/iammuhammadrafi/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[var(--primary)] transition-colors"
+            aria-label="LinkedIn"
+            className="hover:text-[var(--foreground)] transition-colors"
           >
-            <FaLinkedin />
+            <LinkedinIcon className="w-4 h-4" />
           </a>
           <a
             href="https://instagram.com/iammuhammadrafi"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[var(--primary)] transition-colors"
+            aria-label="Instagram"
+            className="hover:text-[var(--foreground)] transition-colors"
           >
-            <FaInstagram />
+            <InstagramIcon className="w-4 h-4" />
           </a>
         </div>
       </div>

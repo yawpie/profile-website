@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import LoadingSpinner from "./LoadingSpinner";
+import { AnimatePresence, motion } from "framer-motion";
 
 export default function PageLoader() {
   const router = useRouter();
@@ -21,11 +21,19 @@ export default function PageLoader() {
     };
   }, [router]);
 
-  if (!loading) return null;
-
   return (
-    <div className="fixed inset-0 bg-[var(--background)] bg-opacity-70 flex items-center justify-center z-50">
-      <LoadingSpinner />
-    </div>
+    <AnimatePresence>
+      {loading && (
+        <motion.div
+          key="route-progress"
+          aria-hidden="true"
+          className="fixed top-0 left-0 right-0 z-[60] h-[2px] bg-[var(--accent)] origin-left"
+          initial={{ scaleX: 0, opacity: 1 }}
+          animate={{ scaleX: 0.85, opacity: 1 }}
+          exit={{ scaleX: 1, opacity: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        />
+      )}
+    </AnimatePresence>
   );
 }
