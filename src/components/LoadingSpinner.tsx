@@ -2,8 +2,8 @@ import React from "react";
 
 const LoadingSpinner: React.FC = () => {
   return (
-    <div className="flex justify-center items-center">
-      <div className="w-12 h-12 border-4 border-[var(--primary)] border-dashed rounded-full animate-spin"></div>
+    <div className="flex justify-center items-center" role="status" aria-label="Loading">
+      <div className="w-6 h-6 border-[1.5px] border-[var(--border)] border-t-[var(--accent)] rounded-full animate-spin" />
     </div>
   );
 };
