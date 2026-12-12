@@ -5,11 +5,14 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
 
+const isInstagramEnabled =
+  process.env.NEXT_PUBLIC_INSTAGRAM_ENABLED === "true";
+
 const navbarLists = [
   { title: "Home", href: "/" },
   { title: "About", href: "/about" },
   { title: "Projects", href: "/projects" },
-  { title: "Instagram", href: "/instagram" },
+  ...(isInstagramEnabled ? [{ title: "Instagram", href: "/instagram" }] : []),
   { title: "Contact", href: "/contact" },
 ];
 

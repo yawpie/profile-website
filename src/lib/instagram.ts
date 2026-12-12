@@ -20,6 +20,10 @@ const DEFAULT_GRAPH_BASE_URL = "https://graph.instagram.com/v21.0";
 const MEDIA_FIELDS =
   "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
 
+export function isInstagramConfigured(): boolean {
+  return Boolean(process.env.INSTAGRAM_ACCESS_TOKEN?.trim());
+}
+
 export function getPostPreviewUrl(post: InstagramPost): string {
   if (post.media_type === "VIDEO") {
     return post.thumbnail_url || post.media_url;

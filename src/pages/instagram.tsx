@@ -5,6 +5,7 @@ import InstagramFeed from "@/components/InstagramFeed";
 import { ArrowUpRightIcon } from "@/components/Icons";
 import {
   getInstagramPosts,
+  isInstagramConfigured,
   type InstagramFeedResult,
 } from "@/lib/instagram";
 
@@ -62,6 +63,10 @@ export default function InstagramPage({
 
 export const getServerSideProps: GetServerSideProps<InstagramFeedResult> =
   async ({ res }) => {
+    if (!isInstagramConfigured()) {
+      return { notFound: true };
+    }
+
     res.setHeader(
       "Cache-Control",
       "public, s-maxage=1800, stale-while-revalidate=3600"
