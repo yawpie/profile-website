@@ -55,7 +55,7 @@ export default function Contact() {
             transition={{ duration: 0.5, ease: EASE }}
           >
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)] mb-4">
-              04 / Contact
+              05 / Contact
             </p>
 
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-[var(--foreground)] mb-6">
