@@ -19,9 +19,12 @@ export interface InstagramFeedResult {
 const DEFAULT_GRAPH_BASE_URL = "https://graph.instagram.com/v21.0";
 const MEDIA_FIELDS =
   "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
+const PLACEHOLDER_TOKEN_PATTERN = /^(your_|token_|placeholder|changeme|xxx)/i;
 
 export function isInstagramConfigured(): boolean {
-  return Boolean(process.env.INSTAGRAM_ACCESS_TOKEN?.trim());
+  const token = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
+  if (!token) return false;
+  return !PLACEHOLDER_TOKEN_PATTERN.test(token);
 }
 
 export function getPostPreviewUrl(post: InstagramPost): string {
@@ -48,7 +51,7 @@ export async function getInstagramPosts(
 ): Promise<InstagramFeedResult> {
   const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
 
-  if (!accessToken) {
+  if (!isInstagramConfigured() || !accessToken) {
     return {
       posts: [],
       configured: false,
