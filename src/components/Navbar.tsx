@@ -12,6 +12,7 @@ const navbarLists = [
   { title: "Home", href: "/" },
   { title: "About", href: "/about" },
   { title: "Projects", href: "/projects" },
+  { title: "Anime", href: "/anime" },
   ...(isInstagramEnabled ? [{ title: "Instagram", href: "/instagram" }] : []),
   { title: "Contact", href: "/contact" },
 ];

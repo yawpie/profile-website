@@ -1,8 +1,11 @@
+import type { GetStaticProps } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import AnimePreview, { type AnimePreviewData } from "@/components/AnimePreview";
 import SEO from "@/components/SEO";
 import { ArrowRightIcon } from "@/components/Icons";
+import { getAnimeList } from "@/lib/myanimelist";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -27,7 +30,9 @@ const focusAreas = [
   },
 ];
 
-export default function Home() {
+type HomeProps = { animePreview: AnimePreviewData | null };
+
+export default function Home({ animePreview }: HomeProps) {
   return (
     <>
       <SEO
@@ -144,6 +149,31 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <AnimePreview preview={animePreview} />
     </>
   );
 }
+
+export const getStaticProps: GetStaticProps<HomeProps> = async ({ revalidateReason }) => {
+  try {
+    const entries = await getAnimeList();
+    const previewSize = 4;
+    const highestRated = entries
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score || Number(b.status === 2) - Number(a.status === 2))
+      .slice(0, previewSize);
+    const watching = entries
+      .filter((entry) => entry.status === 1 && entry.watchedEpisodes > 0)
+      .slice(0, previewSize);
+
+    return { props: { animePreview: { highestRated, watching } }, revalidate: 900 };
+  } catch (error) {
+    if (revalidateReason === "stale" && process.env.NODE_ENV === "production") {
+      throw error;
+    }
+
+    console.warn("Failed to load the MyAnimeList preview", error);
+    return { props: { animePreview: null }, revalidate: 60 };
+  }
+};
